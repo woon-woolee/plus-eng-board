@@ -1,0 +1,65 @@
+{
+  "name": "desktop-calendar",
+  "productName": "바탕화면 달력",
+  "version": "1.0.0",
+  "description": "구글 캘린더·영어 보강 안내판과 함께 쓰는 윈도우 바탕화면 달력",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/dates.test.js && node test/mirror.test.js && node test/google.test.js",
+    "dist": "electron-builder --win nsis portable --x64 --publish never"
+  },
+  "dependencies": {
+    "koffi": "^2.16.4"
+  },
+  "devDependencies": {
+    "electron": "^39.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.desktopcalendar.app",
+    "productName": "바탕화면 달력",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**",
+      "renderer/**",
+      "docs/**",
+      "build/tray.png",
+      "build/icon.png",
+      "!node_modules/koffi/build/koffi/{darwin,freebsd,linux,musl,openbsd}_*/**",
+      "!node_modules/koffi/src/**",
+      "!node_modules/koffi/doc/**",
+      "!node_modules/koffi/vendor/**"
+    ],
+    "asarUnpack": [
+      "node_modules/koffi/**",
+      "docs/**"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "executableName": "DesktopCalendar"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "바탕화면 달력",
+      "artifactName": "DesktopCalendar-${version}-setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "DesktopCalendar-${version}-portable.${ext}"
+    }
+  },
+  "author": "plus-eng-board",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/woon-woolee/plus-eng-board.git"
+  }
+}

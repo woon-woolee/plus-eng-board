@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'">
+<title>바탕화면 달력</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="light">
+<div id="frame" class="frame">
+  <header class="bar" id="bar">
+    <div class="ttl">
+      <div class="ym"><span id="ymY"></span><b id="ymM"></b></div>
+      <div class="today" id="todayLine"></div>
+    </div>
+    <div class="tools">
+      <button id="prev" class="ib" title="이전 (마우스 휠 위)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="tdy" class="pill">오늘</button>
+      <button id="next" class="ib" title="다음 (마우스 휠 아래)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="sep"></span>
+      <button id="sync" class="ib" title="지금 동기화"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9M20 20v-4h-4"/></svg></button>
+      <button id="lock" class="ib" title="위치·크기 잠금"></button>
+      <button id="gear" class="ib" title="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+  </header>
+  <div id="notice" class="notice" hidden></div>
+  <div class="dows" id="dows"></div>
+  <div class="gridwrap" id="gridwrap"><div class="grid" id="grid"></div></div>
+  <footer class="foot">
+    <span id="status" class="status"></span>
+    <span id="legend" class="legend"></span>
+  </footer>
+  <div id="grip" class="grip" title="크기 조절"></div>
+</div>
+
+<div id="pop" class="pop" hidden></div>
+<div id="sheetMask" class="mask" hidden><div id="sheet" class="sheet"></div></div>
+<div id="toast" class="toast" aria-live="polite"></div>
+
+<script src="lib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

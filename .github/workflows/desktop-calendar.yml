@@ -1,0 +1,49 @@
+name: 바탕화면 달력 — 윈도우 빌드
+
+on:
+  push:
+    paths:
+      - 'desktop-calendar/**'
+      - '.github/workflows/desktop-calendar.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop-calendar
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop-calendar/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: 설치 파일 만들기
+        run: npx electron-builder --win nsis portable --x64 --publish never
+      - name: 실제로 켜 보기 (바탕화면 고정·안내판 읽기 점검)
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'smoke.json'
+          $env:DC_SMOKE = $out
+          $env:DC_USER_DATA = Join-Path $env:RUNNER_TEMP 'dc-userdata'
+          $p = Start-Process -FilePath 'dist\win-unpacked\DesktopCalendar.exe' -PassThru
+          if (-not $p.WaitForExit(60000)) { $p.Kill(); throw '60초 안에 끝나지 않았습니다' }
+          if (-not (Test-Path $out)) { throw '점검 결과 파일이 없습니다' }
+          Get-Content $out
+          $r = Get-Content $out | ConvertFrom-Json
+          if (-not $r.ok) { throw '화면을 그리지 못했습니다' }
+          if (-not $r.pinAvailable) { throw '바탕화면 고정(koffi)을 불러오지 못했습니다' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 바탕화면달력-윈도우
+          path: |
+            desktop-calendar/dist/*-setup.exe
+            desktop-calendar/dist/*-portable.exe
+          retention-days: 30
